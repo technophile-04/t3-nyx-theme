@@ -1,0 +1,32 @@
+/* Nyx Soft: the Nyx sky, dimmed, with darker panels. Loaded after theme.css and overrides only what it changes. Brighter text lives in SOFT_COLORS in build.py. */
+
+[data-slot="sidebar-wrapper"] {
+  background: var(--nyx-grid), linear-gradient(#0000005c 0 0), var(--nyx-sky) #000;
+}
+
+[data-chat-canvas]:has(.messages-timeline-scroll):not([data-side-chat-pane] *) {
+  background: #000000d9;
+}
+
+[data-workspace-area="panel"],
+[data-workspace-area="pull-requests"],
+main[data-workspace-area="issues"] {
+  background: #03030ae6;
+}
+
+[data-slot="dialog-popup"][data-app-modal] {
+  background: linear-gradient(#03030ae6 0 0), var(--nyx-grid), var(--nyx-sky) #000;
+  background-attachment: fixed;
+}
+
+[data-slot="sidebar-inner"] {
+  background: color-mix(in srgb, #05050f max(58%, var(--glass-opacity) * 1.9 - 90%), transparent);
+}
+
+[data-chat-header] {
+  background: #03030ae0 !important;
+}
+
+[data-chat-canvas]:not(:has(.messages-timeline-scroll)) [data-slot="composer-host"]::before {
+  background-color: color-mix(in srgb, #0b0a1e max(76%, var(--glass-opacity)), #0000);
+}

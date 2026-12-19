@@ -28,6 +28,7 @@ THEMES = (
         Sky(400, 225, seed=8, speckles=False),
         ",[data-model-picker-sidebar] [aria-pressed=true]",
     ),
+    Theme("nyx-soft", "Nyx Soft", ("theme.css", "soft.css"), Sky(480, 270, seed=7, speckles=True), ""),
 )
 
 COLORS = {
@@ -65,6 +66,19 @@ COLORS = {
     "terminalCursor": "#b4aaff",
     "terminalSelection": "#2a2660",
 }
+
+# Nyx Soft: brighter text over the dimmed sky.
+SOFT_COLORS = {
+    "text": "#f5f4ff",
+    "textMuted": "#c9c6e0",
+    "mutedForeground": "#c4c1dc",
+    "secondaryLabel": "#c4c1dc",
+    "placeholder": "#8f8cad",
+    "sidebarForeground": "#f0efff",
+    "sidebarMutedForeground": "#bcb9d6",
+}
+
+THEME_COLORS = {"nyx-soft": SOFT_COLORS}
 
 
 SHORT_VARIABLES = {
@@ -117,7 +131,7 @@ def build(theme: Theme) -> dict:
     )
     if len(css) > CSS_LIMIT:
         sys.exit(f"{theme.id} css is {len(css)} characters; T3 accepts at most {CSS_LIMIT}")
-    return {"version": 1, "name": theme.name, "appearance": "dark", "colors": COLORS, "css": css}
+    return {"version": 1, "name": theme.name, "appearance": "dark", "colors": {**COLORS, **THEME_COLORS.get(theme.id, {})}, "css": css}
 
 
 if __name__ == "__main__":
